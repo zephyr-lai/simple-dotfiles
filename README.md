@@ -11,7 +11,6 @@ simple-dotfiles/
 ├── tmux/               ← stow 包：.tmux.conf + .tmux/
 ├── git/                ← stow 包：.gitconfig
 ├── tools/stow/         ← vendored GNU stow（断网兜底，见「stow 自动安装」）
-├── tools/blesh/        ← vendored ble.sh 构建产物（断网兜底，见「ble.sh 自动安装」）
 ├── tools/restore-plugins.sh ← Claude Code 插件清单兼一键恢复脚本（全新机器直接运行）
 ├── tools/gen-screenshots.py ← 从当前配置实拍 README 里的截图（纯 PIL，改了配置重跑）
 ├── docs/images/        ← 上面那个脚本的产物，README 引用
@@ -45,14 +44,6 @@ stow 方式会自动解析工具，顺序为：
 1. 系统已有 stow → 直接用
 2. 没有 → 尝试在线安装（macOS 用 brew，Linux 用 apt）
 3. 在线安装失败 → 使用仓库内置的 `tools/stow/`，安装到 `~/.local/bin/` 使其全局可用
-
-### ble.sh 自动安装
-
-bash 的幽灵字补全依赖 ble.sh（可选增强，装不上不影响使用），安装顺序为：
-
-1. 系统已有 ble.sh → 跳过
-2. 没有 → 尝试在线安装（clone 源码 + make 到 `~/.local/share/blesh`，需 git/gawk）
-3. 在线安装失败/断网 → 直接拷贝仓库内置的 `tools/blesh/` 构建产物
 
 ## 命令
 
@@ -93,7 +84,6 @@ bash 的幽灵字补全依赖 ble.sh（可选增强，装不上不影响使用�
 | 脏标记颜色 | 无 | 两主题统一橙黄。`⚡` 是彩色 emoji（U+26A1）不吃 ANSI 颜色，所以让 `*` `+` `?` `↑n` `↓n` 向它看齐 |
 | 常用 alias | 无 | `..` `...` `ll` `c` `h` `ports` `rp` `reload` 等 20 个（GNU 平台另加 4 个 `ls`/`grep` 颜色别名） |
 | 历史记录 | 默认 | 去重 + 追加模式 |
-| 幽灵字自动补全 | 无 | 输入时灰色历史建议，→ 采纳整句（ble.sh；需 bash ≥ 4，macOS 先 `brew install bash`） |
 | 本机私有配置 | 无 | `~/.bashrc.local` 存在时自动 source；放内部地址、机器专属变量，该文件不入仓库 |
 
 两个开关正交，四种组合共用一个骨架，差别只在配色和 git 标记：

@@ -6,17 +6,6 @@ case $- in
       *) return;;
 esac
 
-# === ble.sh 幽灵字自动补全(需安装,未装自动跳过;安装见 install.sh 的 require_blesh) ===
-if [ "${BASH_VERSION%%.*}" -ge 4 ] 2>/dev/null; then
-    for _blesh in "$HOME/.local/share/blesh/ble.sh" /usr/local/share/blesh/ble.sh /usr/share/blesh/ble.sh; do
-        if [ -f "$_blesh" ]; then
-            source "$_blesh" --noattach
-            break
-        fi
-    done
-    unset _blesh
-fi
-
 # === 历史记录 ===
 HISTSIZE=1000
 HISTFILESIZE=2000
@@ -170,11 +159,6 @@ export PATH="$BIN_PATH:$PATH"
 # 内部地址、机器专属变量放 ~/.bashrc.local;该文件在 home 下,不在 stow 包内
 if [ -f ~/.bashrc.local ]; then
     . ~/.bashrc.local
-fi
-
-# === 附加 ble.sh(放最后:attach 会抄走 PS1,之后设的 PS1 静默失效) ===
-if [ -n "${BLE_VERSION:-}" ]; then
-    ble-attach
 fi
 
 export NVM_DIR="$HOME/.nvm"

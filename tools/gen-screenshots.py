@@ -308,7 +308,6 @@ def make_fixture(parent):
 def _run(rc, cwd, home, expr):
     """在一个干净环境里跑交互式 bash,取回原始输出(含 ANSI 转义)。"""
     env = dict(os.environ, HOME=home, TERM="xterm-256color")
-    env.pop("BLE_VERSION", None)         # 截图里不要 ble.sh 的额外输出
     p = subprocess.run(["bash", "--noprofile", "--rcfile", rc, "-i", "-c", expr],
                        cwd=cwd, env=env, capture_output=True, timeout=30)
     out = p.stdout.decode("utf-8", "replace")
