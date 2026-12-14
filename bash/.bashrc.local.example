@@ -1,0 +1,24 @@
+# ~/.bashrc.local 骨架示例 — 新机器使用方法:
+#   cp ~/simple-dotfiles/bash/.bashrc.local.example ~/.bashrc.local
+#   # 改成本机实际值,新开 shell 或 source ~/.bashrc 生效
+# 该文件位于 home 下、不在 stow 包内;放本机专属的代理/私有 alias/内部地址等
+# (nvm 初始化已在 .bashrc 中,无需在此重复)
+
+# ===== 代理开关(proxy / unproxy;端口按本机实际改) =====
+# proxy() {
+#     local p="${1:-127.0.0.1:7890}"
+#     export http_proxy="http://$p" https_proxy="http://$p"
+#     export HTTP_PROXY="http://$p" HTTPS_PROXY="http://$p"
+#     export all_proxy="socks5://$p" ALL_PROXY="socks5://$p"
+#     export no_proxy="localhost,127.0.0.1" NO_PROXY="localhost,127.0.0.1"
+#     git config --global http.https://github.com/.proxy "http://$p"
+#     echo "proxy on  -> $p"
+# }
+# unproxy() {
+#     unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY all_proxy ALL_PROXY no_proxy NO_PROXY
+#     git config --global --unset http.https://github.com/.proxy
+#     echo "proxy off"
+# }
+
+# ==== 私有 alias(示例) ====
+# alias happyd="happy --dangerously-skip-permissions"

@@ -20,9 +20,7 @@ alias ports='ss -tlnp'
 # 自定义
 alias clauded="claude --dangerously-skip-permissions"
 
-# 代理
-alias proxy='export https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 all_proxy=socks5://127.0.0.1:7890'
-alias unproxy='unset https_proxy http_proxy all_proxy'
+# 代理等本机专属 alias 放 ~/.bashrc.local,不入仓库(骨架见 bash/.bashrc.local.example)
 
 # === 颜色(ls/grep) ===
 # 依赖 GNU dircolors:BSD/macOS 无此命令,且 BSD ls 不认 --color=auto 会直接报错

@@ -6,7 +6,7 @@
 
 ```
 simple-dotfiles/
-├── bash/               ← stow 包：.bashrc + .bash_profile + .bash_aliases + .stow-local-ignore
+├── bash/               ← stow 包：.bashrc + .bash_profile + .bash_aliases + .bashrc.local.example
 ├── vim/                ← stow 包：.vimrc + .vim/
 ├── tmux/               ← stow 包：.tmux.conf + .tmux/
 ├── git/                ← stow 包：.gitconfig
@@ -84,7 +84,7 @@ stow 方式会自动解析工具，顺序为：
 | 脏标记颜色 | 无 | 两主题统一橙黄。`⚡` 是彩色 emoji（U+26A1）不吃 ANSI 颜色，所以让 `*` `+` `?` `↑n` `↓n` 向它看齐 |
 | 常用 alias | 无 | `..` `...` `ll` `c` `h` `ports` `rp` `reload` 等 20 个（GNU 平台另加 4 个 `ls`/`grep` 颜色别名） |
 | 历史记录 | 默认 | 去重 + 追加模式 |
-| 本机私有配置 | 无 | `~/.bashrc.local` 存在时自动 source；放内部地址、机器专属变量，该文件不入仓库 |
+| 本机私有配置 | 无 | `~/.bashrc.local` 存在时自动 source；放内部地址、机器专属变量，该文件不入仓库，骨架见 `bash/.bashrc.local.example` |
 
 两个开关正交，四种组合共用一个骨架，差别只在配色和 git 标记：
 
@@ -94,14 +94,16 @@ stow 方式会自动解析工具，顺序为：
 
 ### 本机私有配置
 
-`~/.bashrc.local` 存在时会被自动 source，用于内部地址、许可证服务器、机器专属变量等不应提交的内容：
+`~/.bashrc.local` 存在时会被自动 source，用于内部地址、许可证服务器、机器专属变量、代理开关等不应提交的内容。新机器从骨架开始：
 
 ```bash
-# ~/.bashrc.local（自行创建，不入 git）
-export SOME_INTERNAL_LICENSE=27000@license.example.com
+cp ~/simple-dotfiles/bash/.bashrc.local.example ~/.bashrc.local
+# 改成本机实际值；新开 shell 或 source ~/.bashrc 生效
 ```
 
-该文件位于 home 下、不在 stow 包内；若误在 `bash/` 包内创建同名文件，`.gitignore` 和 `.stow-local-ignore` 也会阻止它被提交或链接。
+骨架里含参数化 `proxy` / `unproxy` 函数和私有 alias 示例（默认注释，按需取消注释）。
+
+该文件位于 home 下、不在 stow 包内；若误在 `bash/` 包内创建同名文件，`.gitignore` 和 `.stow-local-ignore` 也会阻止它被提交或链接；骨架文件本身不会被 stow 链接。
 
 ## vim
 
